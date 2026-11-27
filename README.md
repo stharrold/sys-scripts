@@ -55,6 +55,8 @@ Read-only map of what is using space. `scan` exports the Data volume with `ncdu`
 `~/.local/share/disk-scans/`, outside this repo because scans list file and folder names. `report` builds a
 tree of directories of 1 GB or more, with a verdict (keep, regenerable, stale, unknown) and evidence for each
 entry. It never deletes anything. Requires `ncdu` and `zstd`.
+It runs git read-only with repo-configured commands disabled. A repo whose git config sets a filter other
+than stock git-lfs is reported as "unknown" instead of being checked.
 
 ```bash
 uv run python disk_map.py scan
