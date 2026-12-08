@@ -21,6 +21,7 @@ echo ""
 echo "--- Key cache sizes ---"
 du -sh \
   "${HOME}/.cache/uv" \
+  "${HOME}/Library/Caches/uv" \
   "${HOME}/.cache/huggingface" \
   "${HOME}/.cache/pre-commit" \
   "${HOME}/.cache/chrome-devtools-mcp" \

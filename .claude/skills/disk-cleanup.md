@@ -28,7 +28,7 @@ Present a table of targets with actual sizes from the report. Only include targe
 |----------|--------|---------|-------|
 | 1 | CoreSimulator | `xcrun simctl delete unavailable`; unused runtimes: `xcrun simctl runtime delete <UUID>` | `delete unavailable` only removes orphaned devices. Runtimes (8 GB+ each, under /Library; total on disk_report's "Simulator runtime images" line) need `runtime delete` — confirm zero devices via `simctl list devices -j` first. Also check each device's `data/Library/Caches/com.apple.nsurlsessiond/Downloads` (retried-download junk) |
 | 2 | TM snapshots | `bash cleanup_snapshots.sh` | Required after bulk deletions to realize APFS reclaim |
-| 3 | uv cache | `uv cache prune` | Deletes ALL cached script environments too (they rebuild on next `uv run`, needs network), so never promise to keep any. `uv cache clean` wipes everything |
+| 3 | uv cache | `uv cache prune` | Deletes ALL cached script environments too (they rebuild on next `uv run`, needs network), so never promise to keep any. `uv cache clean` wipes everything. Two caches: `~/Library/Caches/uv` (`uv cache dir`) and `~/.cache/uv`; clean the other with `UV_CACHE_DIR=<path>` |
 | 4 | Stale `.venv` dirs | `rm -rf <path>` | Confirm project is inactive before deleting |
 | 5 | Xcode DerivedData | `rm -rf ~/Library/Developer/Xcode/DerivedData` | Xcode rebuilds on demand |
 | 6 | Claude transcripts | `uv run python compact_transcripts.py --execute` | Run from sys-scripts dir; ~50% reduction typical. Archive frees local space only as Drive uploads; keep Drive running |
