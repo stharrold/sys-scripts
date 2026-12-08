@@ -83,4 +83,4 @@ On macOS, `df` free space does not immediately reflect deletions because local T
 
 ## Background: uv cache hardlinks
 
-uv's cache (`uv cache dir`; `~/.cache/uv` on older setups) hardlinks wheel content into `.venv` directories. `du` double-counts the bytes. Running `uv cache prune` removes unused entries; bytes still hardlinked into active venvs only free when those venvs are removed.
+uv's cache (`uv cache dir`; this machine also writes `~/.cache/uv`) hardlinks wheel content into `.venv` directories. `du` double-counts the bytes. Running `uv cache prune` removes unused entries; bytes still hardlinked into active venvs only free when those venvs are removed.
