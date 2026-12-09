@@ -33,6 +33,7 @@ Present a table of targets with actual sizes from the report. Only include targe
 | 12 | `$TMPDIR` test leftovers | Delete `agent-package-*`, `agent-split*`, `serve-abort*`, `build-app*` unchanged for 24h and not open | Not other names; synavistra tests regrow these |
 | 13 | Claude temp files | Ask the owning session; delete stale `~/.claude/jobs/<id>/tmp` contents only if unchanged for weeks | Scratchpads under `/private/tmp/claude-<uid>` belong to running sessions |
 | 14 | Swap (`VM` volume) | Restart the Mac | User's call; interrupts running sessions |
+| 15 | Idle VMs (RAM + disk) | `colima list`, `podman machine list`; `colima delete --data --force`, `podman machine stop` | `vfkit` = podman. `colima delete` without `--data` keeps the Docker disk (30G). Ask which project uses a VM first |
 
 Ask which targets to proceed with before executing anything destructive.
 

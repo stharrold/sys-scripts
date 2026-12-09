@@ -28,6 +28,7 @@ du -sh \
   "${HOME}/.npm" \
   "${HOME}/.claude/projects" \
   "${HOME}/.local/share/containers/podman/machine/"*/*.raw \
+  "${HOME}/.colima" \
   "${HOME}/Library/Developer/CoreSimulator" \
   "${HOME}/Library/Developer/Xcode/DerivedData" \
   "${HOME}/Library/Developer/Xcode/iOS DeviceSupport" \
